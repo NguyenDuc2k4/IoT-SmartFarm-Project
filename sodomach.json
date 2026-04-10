@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "IoT Engineer",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 4.84, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -38.1, "left": -72.6, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot", "top": 142.7, "left": 163, "attrs": {} },
+    { "type": "wokwi-led", "id": "led", "top": 50, "left": -150, "attrs": { "color": "blue" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "res",
+      "top": 100,
+      "left": -100,
+      "attrs": { "value": "330" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "dht:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht:GND", "esp:GND", "black", [ "v0" ] ],
+    [ "dht:SDA", "esp:15", "green", [ "v0" ] ],
+    [ "pot:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "pot:GND", "esp:GND", "black", [ "v0" ] ],
+    [ "pot:SIG", "esp:34", "yellow", [ "v0" ] ],
+    [ "led:A", "res:1", "blue", [ "v0" ] ],
+    [ "led:C", "esp:GND", "black", [ "v0" ] ],
+    [ "res:2", "esp:2", "purple", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
